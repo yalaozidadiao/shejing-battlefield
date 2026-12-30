@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>摄晶战场 · 诸境征伐</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>晶域争锋</title>
 <style>html,body{margin:0;background:#0e1929;color:#ffe3ad;overflow:hidden}#game,#over{position:fixed;inset:0;width:100%;height:100%}#over{pointer-events:none}#boot{position:absolute;inset:46% 0;text-align:center;letter-spacing:.4em}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#09141e}
 #game,#rts,#lobby,#hud,#veil,#paint,#vista,#shroud,#sparks{position:fixed;inset:0;width:100%;height:100%}
 #game{touch-action:none}
@@ -341,7 +341,7 @@
 @media(max-width:740px) and (orientation:portrait){.tablet #hud #strategy{top:122px}.tablet #warRoom{top:170px}}
 @media(max-height:550px){.tablet #hud #strategy{top:60px}#hud #warRoom{top:105px;left:8px;font-size:11px;line-height:1.35;width:185px;padding:6px 9px}#warRoom strong{font-size:13px;margin:1px 0}}
 </style>
-<body><canvas id=game></canvas><canvas id=over></canvas><div id=boot>诸境征伐　·　正在集结军团</div>
+<body><canvas id=game></canvas><canvas id=over></canvas><div id=boot>晶域争锋　·　正在集结军团</div>
 <script>/**
  * @license
  * Copyright 2010-2022 Three.js Authors
@@ -5594,7 +5594,7 @@ function setupUI(api){
  let tablet=navigator.maxTouchPoints>0
  const face=(i,s=side)=>'<i class="face" style="transform:scaleX('+(s?-1:1)+');background-position:'+i*100/17+'% '+s*100+'%"></i>', btn=(id,label,c='')=>'<button class="'+c+'" id="'+id+'">'+label+'</button>', optList=(items,v)=>Object.entries(items).map(([k,name])=>'<option value="'+k+'" '+(v==k?' selected':'')+'>'+name+'</option>').join('')
  const app=document.createElement('div');app.id='rts';document.body.append(app)
- app.innerHTML=`<div id="lobby"><div id="vista"></div><div id="shroud"></div><div id="sparks"></div><div id="title"><div class="crest"><span>◆</span></div><h1>摄晶战场</h1><h3>诸境征伐</h3>
+ app.innerHTML=`<div id="lobby"><div id="vista"></div><div id="shroud"></div><div id="sparks"></div><div id="title"><div class="crest"><span>◆</span></div><h1>晶域争锋</h1><h3>即时战略对战</h3>
  <nav>${btn('start','开始游戏','primary')}${btn('custom','自定义对战')}${btn('watch','AI 观战')}${btn('book','兵种图鉴')}${btn('guide','游戏指南')}${btn('prefs','设置')}</nav></div>
  <footer>${btn('credits','制作信息')+btn('recent','上局回放')+btn('training','战斗沙盒')} <span>四村山河　/　双晶河谷</span></footer></div>
  <main id="hud" hidden><canvas id="paint"></canvas><header><button id="blue"></button><span id="economy"></span><div id="sites"></div><span id="timer"></span>${btn('speed','1×')}${btn('pause','Ⅱ')}${btn('menu','☰')}<button id="red"></button></header>
@@ -5676,7 +5676,7 @@ function setupUI(api){
  $('volume').oninput=e=>{prefs.volume=+e.target.value;save()};$('quality').onchange=e=>{prefs.quality=+e.target.value;save()};$('edge').onchange=e=>{prefs.edge=e.target.checked;save()};on('resetkeys',()=>{prefs.keys=defaults.slice();save();settings()})
  buttons.forEach((k,i)=>on('bind'+i,e=>{let el=e.currentTarget;el.textContent='按键…';el.onblur=()=>{el.textContent=orders[k]+' '+prefs.keys[i];el.onkeydown=null};el.onkeydown=ev=>{if(ev.key==='Escape')return;ev.preventDefault();ev.stopPropagation();let v=ev.key.toUpperCase();if(!/^[A-Z]$/.test(v)||'QEI'.includes(v)||prefs.keys.some((x,j)=>j!==i&&x===v)){$('conflict').textContent='该键已占用或不可用';return}prefs.keys[i]=v;save();settings()}}))
  }
- on('guide',guide);on('prefs',settings);on('book',()=>book());on('credits',()=>modal('制作信息','<p>摄晶战场 · 诸境征伐</p><p>原作角色与动作　《摄晶战场》Ply2D 军团</p><p>音乐　《昔日荣光》</p><p>渲染　Three.js　/　场景美术　ImageGen</p>'+btn('sandbox','战斗沙盒'))||on('sandbox',()=>prepare('sandbox')))
+ on('guide',guide);on('prefs',settings);on('book',()=>book());on('credits',()=>modal('制作信息','<p>晶域争锋</p><p>原作角色与动作　《摄晶战场》Ply2D 军团</p><p>音乐　《昔日荣光》</p><p>渲染　Three.js　/　场景美术　ImageGen</p>'+btn('sandbox','战斗沙盒'))||on('sandbox',()=>prepare('sandbox')))
  const terrain=document.createElement('canvas');terrain.width=280;terrain.height=220
  function terrainMap(land){
  const c=terrain.getContext('2d'),palette={road:'#d5b678',grass:'#779252',forest:'#254e41',water:'#2b89ab',bridge:'#e8cb9d',cliff:'#6c6060',ramp:'#b69c68',rock:'#645859',mud:'#98744c',high:'#a9b678',farm:'#deaf4a',ford:'#70b5ae'}
